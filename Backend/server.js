@@ -1,16 +1,15 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-
-app.use(express.static('../frontend'));
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 app.get('/api/weather', async (req, res) => {
     const city = req.query.city;
     const apiKey = process.env.API_KEY;
-
 
     if (!city) {
         return res.status(400).json({ error: 'City is required' });
